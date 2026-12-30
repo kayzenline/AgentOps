@@ -40,6 +40,7 @@ from app.eval.m7_langgraph import (
 from app.eval.scenario import Scenario, frozen_dir, load_frozen_scenarios
 from app.eval.score import cited_keys, evidence_precision, evidence_recall, top_hit
 from app.llm.adapters.fake import FakeLLMAdapter
+from app.llm.adapters.gemini_vertex import GeminiVertexAdapter
 from app.llm.adapters.investigator_fake import InvestigativeFakeLLM
 from app.llm.adapters.openai import OpenAIAdapter
 from app.llm.port import LLMPort
@@ -360,21 +361,22 @@ def main(argv: list[str] | None = None) -> int:
     subparsers.add_parser("write")
     subparsers.add_parser("replay")
 
+    provider_choices = ("fake", "openai", "gemini-vertex")
     m3_parser = subparsers.add_parser("run-m3")
-    m3_parser.add_argument("--provider", choices=("fake", "openai"), default="fake")
+    m3_parser.add_argument("--provider", choices=provider_choices, default="fake")
     m3_parser.add_argument("--output", type=Path, default=None)
 
     m4_parser = subparsers.add_parser("run-m4")
-    m4_parser.add_argument("--provider", choices=("fake", "openai"), default="fake")
+    m4_parser.add_argument("--provider", choices=provider_choices, default="fake")
     m4_parser.add_argument("--output", type=Path, default=None)
 
     m6_parser = subparsers.add_parser("run-m6-ablation")
-    m6_parser.add_argument("--provider", choices=("fake", "openai"), default="fake")
+    m6_parser.add_argument("--provider", choices=provider_choices, default="fake")
     m6_parser.add_argument("--repeats", type=int, default=1)
     m6_parser.add_argument("--output", type=Path, default=None)
 
     m7_parser = subparsers.add_parser("run-m7")
-    m7_parser.add_argument("--provider", choices=("fake", "openai"), default="fake")
+    m7_parser.add_argument("--provider", choices=provider_choices, default="fake")
     m7_parser.add_argument("--output", type=Path, default=None)
 
     inspect_parser = subparsers.add_parser("inspect")
@@ -409,7 +411,13 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
     if args.command == "run-m3":
-        llm_m3: LLMPort = OpenAIAdapter() if args.provider == "openai" else FakeLLMAdapter()
+        llm_m3: LLMPort = (
+            GeminiVertexAdapter()
+            if args.provider == "gemini-vertex"
+            else OpenAIAdapter()
+            if args.provider == "openai"
+            else FakeLLMAdapter()
+        )
         report = build_m3_report(llm=llm_m3)
         if args.output is not None:
             _dump(args.output, report)
@@ -417,7 +425,13 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report, indent=2))
         return 0
     if args.command == "run-m4":
-        llm_m4: LLMPort = OpenAIAdapter() if args.provider == "openai" else InvestigativeFakeLLM()
+        llm_m4: LLMPort = (
+            GeminiVertexAdapter()
+            if args.provider == "gemini-vertex"
+            else OpenAIAdapter()
+            if args.provider == "openai"
+            else InvestigativeFakeLLM()
+        )
         report = build_m4_report(llm=llm_m4)
         if args.output is not None:
             _dump(args.output, report)
@@ -425,7 +439,13 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report, indent=2))
         return 0
     if args.command == "run-m6-ablation":
-        factory = OpenAIAdapter if args.provider == "openai" else InvestigativeFakeLLM
+        factory = (
+            GeminiVertexAdapter
+            if args.provider == "gemini-vertex"
+            else OpenAIAdapter
+            if args.provider == "openai"
+            else InvestigativeFakeLLM
+        )
         report = run_m6_ablation(llm_factory=factory, repeats=max(1, int(args.repeats)))
         if args.output is not None:
             _dump(args.output, report)
@@ -433,7 +453,13 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report, indent=2))
         return 0
     if args.command == "run-m7":
-        llm_m7: LLMPort = OpenAIAdapter() if args.provider == "openai" else InvestigativeFakeLLM()
+        llm_m7: LLMPort = (
+            GeminiVertexAdapter()
+            if args.provider == "gemini-vertex"
+            else OpenAIAdapter()
+            if args.provider == "openai"
+            else InvestigativeFakeLLM()
+        )
         report = build_m7_report(llm=llm_m7)
         if args.output is not None:
             _dump(args.output, report)
