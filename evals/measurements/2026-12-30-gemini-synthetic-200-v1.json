@@ -1,0 +1,1392 @@
+{
+  "date": "2026-12-30",
+  "benchmark": {
+    "name": "synthetic-200-v1",
+    "note": "Separate synthetic evaluation suite (seed=618434, 200 cases across 6 families). Strictly isolated from frozen-v1 (29 scenarios, 9 holdouts) and m6-v1 (6 scenarios).",
+    "inputs_sha256": "96167d846d0fc77f290e94a5b5c231ec968515aa84375d7a33c859bdabdeb4bb",
+    "prompt_sha256": "df5d9b9cfc66291998e29c32983135b4fb6b729029798b296d14f59b2165fc9e",
+    "scenario_count": 200,
+    "verdict_counts": {
+      "FAULT": 146,
+      "NOT_A_FAULT": 19,
+      "UNKNOWN": 35
+    },
+    "family_counts": {
+      "insufficient": 25,
+      "misleading": 40,
+      "multi_hop": 50,
+      "pool": 30,
+      "stale_memory": 30,
+      "tool_error": 25
+    },
+    "platform": "Google Cloud Vertex AI (aiplatform.googleapis.com, global, Interactions API, store=False)"
+  },
+  "full_200_runs": {
+    "m1_local_rules": {
+      "model": "AgentOps-M1-rules",
+      "mode": "local-offline",
+      "metrics": {
+        "n": 200,
+        "status": {
+          "ok": 200
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 0.83,
+        "diagnosis_match": 0.585,
+        "fault_top1": 0.506849,
+        "fault_top3": 0.534247,
+        "fault_severity": 0.582192,
+        "fault_evidence_recall": 0.368379,
+        "fault_evidence_precision": 0.700342,
+        "top1_with_source_evidence": 0.465753,
+        "unknown_recall": 1.0,
+        "healthy_recall": 0.421053,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0,
+        "unknown_false_fault_rate": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "unknown_recall": 1.0
+        },
+        "misleading": {
+          "n": 40,
+          "completion": 1.0,
+          "diagnosis_match": 0.725,
+          "fault_top1": 0.8,
+          "top1_with_source_evidence": 0.8,
+          "fault_evidence_recall": 0.577778,
+          "fault_evidence_precision": 0.675,
+          "healthy_recall": 0.5
+        },
+        "multi_hop": {
+          "n": 50,
+          "completion": 1.0,
+          "diagnosis_match": 0.12,
+          "fault_top1": 0.12,
+          "top1_with_source_evidence": 0.0,
+          "fault_evidence_recall": 0.229,
+          "fault_evidence_precision": 1.0
+        },
+        "pool": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 0.766667,
+          "fault_top1": 0.958333,
+          "top1_with_source_evidence": 0.958333,
+          "fault_evidence_recall": 0.548611,
+          "fault_evidence_precision": 0.583333,
+          "healthy_recall": 0.0
+        },
+        "stale_memory": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 0.9,
+          "fault_top1": 0.875,
+          "top1_with_source_evidence": 0.875,
+          "fault_evidence_recall": 0.493056,
+          "fault_evidence_precision": 0.75,
+          "unknown_recall": 1.0,
+          "healthy_recall": 1.0,
+          "stale_top1": 0.0
+        },
+        "tool_error": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.28,
+          "fault_top1": 0.0,
+          "top1_with_source_evidence": 0.0,
+          "fault_evidence_recall": 0.0,
+          "fault_evidence_precision": 0.0,
+          "unknown_recall": 1.0
+        }
+      }
+    },
+    "flash_lite_low_free_r1": {
+      "metrics": {
+        "n": 200,
+        "status": {
+          "invalid_cause_or_category": 2,
+          "invalid_hypothesis": 13,
+          "ok": 185
+        },
+        "completion": 0.925,
+        "verdict_accuracy": 0.835,
+        "diagnosis_match": 0.83,
+        "fault_top1": 0.890411,
+        "fault_top3": 0.890411,
+        "fault_severity": 0.876712,
+        "fault_evidence_recall": 0.76153,
+        "fault_evidence_precision": 0.711962,
+        "top1_with_source_evidence": 0.890411,
+        "unknown_recall": 0.485714,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0,
+        "unknown_false_fault_rate": 0.428571
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.32,
+          "unknown_recall": 0.32
+        },
+        "misleading": {
+          "n": 40,
+          "completion": 0.975,
+          "diagnosis_match": 0.975,
+          "fault_top1": 0.966667,
+          "top1_with_source_evidence": 0.966667,
+          "fault_evidence_recall": 0.966667,
+          "fault_evidence_precision": 0.816667,
+          "healthy_recall": 1.0
+        },
+        "multi_hop": {
+          "n": 50,
+          "completion": 0.78,
+          "diagnosis_match": 0.76,
+          "fault_top1": 0.76,
+          "top1_with_source_evidence": 0.76,
+          "fault_evidence_recall": 0.383667,
+          "fault_evidence_precision": 0.598929
+        },
+        "pool": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.638889,
+          "healthy_recall": 1.0
+        },
+        "stale_memory": {
+          "n": 30,
+          "completion": 0.933333,
+          "diagnosis_match": 0.933333,
+          "fault_top1": 0.916667,
+          "top1_with_source_evidence": 0.916667,
+          "fault_evidence_recall": 0.916667,
+          "fault_evidence_precision": 0.715278,
+          "unknown_recall": 1.0,
+          "healthy_recall": 1.0,
+          "stale_top1": 0.0
+        },
+        "tool_error": {
+          "n": 25,
+          "completion": 0.96,
+          "diagnosis_match": 0.92,
+          "fault_top1": 0.944444,
+          "top1_with_source_evidence": 0.944444,
+          "fault_evidence_recall": 0.944444,
+          "fault_evidence_precision": 0.944444,
+          "unknown_recall": 0.857143
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "mode": "single-pass-low",
+      "thinking_level": "low",
+      "structured_output": false,
+      "tokens": {
+        "total_input_tokens": 365264,
+        "total_output_tokens": 20190,
+        "total_thought_tokens": 1307
+      },
+      "latency_ms": {
+        "p50": 1106.74,
+        "p95": 1675.64,
+        "avg": 1334.14
+      },
+      "estimated_cost": {
+        "currency": "AUD",
+        "total": 0.246,
+        "avg_per_case": 0.00123
+      }
+    },
+    "flash_lite_low_struct_r1": {
+      "metrics": {
+        "n": 200,
+        "status": {
+          "invalid_cause_or_category": 2,
+          "ok": 198
+        },
+        "completion": 0.99,
+        "verdict_accuracy": 0.885,
+        "diagnosis_match": 0.885,
+        "fault_top1": 0.986301,
+        "fault_top3": 0.986301,
+        "fault_severity": 0.979452,
+        "fault_evidence_recall": 0.827283,
+        "fault_evidence_precision": 0.737386,
+        "top1_with_source_evidence": 0.972603,
+        "unknown_recall": 0.4,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0,
+        "unknown_false_fault_rate": 0.485714
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.32,
+          "unknown_recall": 0.32
+        },
+        "misleading": {
+          "n": 40,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.988889,
+          "fault_evidence_precision": 0.755556,
+          "healthy_recall": 1.0
+        },
+        "multi_hop": {
+          "n": 50,
+          "completion": 0.96,
+          "diagnosis_match": 0.96,
+          "fault_top1": 0.96,
+          "top1_with_source_evidence": 0.92,
+          "fault_evidence_recall": 0.502333,
+          "fault_evidence_precision": 0.719833
+        },
+        "pool": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.625,
+          "healthy_recall": 1.0
+        },
+        "stale_memory": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 0.933333,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.6875,
+          "unknown_recall": 0.333333,
+          "healthy_recall": 1.0,
+          "stale_top1": 0.0
+        },
+        "tool_error": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.92,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.972222,
+          "unknown_recall": 0.714286
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "mode": "single-pass-low-schema",
+      "thinking_level": "low",
+      "structured_output": true,
+      "tokens": {
+        "total_input_tokens": 459264,
+        "total_output_tokens": 22807,
+        "total_thought_tokens": 0
+      },
+      "latency_ms": {
+        "p50": 1312.96,
+        "p95": 1991.91,
+        "avg": 1396.35
+      },
+      "estimated_cost": {
+        "currency": "AUD",
+        "total": 0.2934,
+        "avg_per_case": 0.001467
+      }
+    },
+    "flash_lite_med_struct_r1": {
+      "metrics": {
+        "n": 200,
+        "status": {
+          "invalid_cause_or_category": 2,
+          "ok": 198
+        },
+        "completion": 0.99,
+        "verdict_accuracy": 0.845,
+        "diagnosis_match": 0.845,
+        "fault_top1": 0.986301,
+        "fault_top3": 0.986301,
+        "fault_severity": 0.979452,
+        "fault_evidence_recall": 0.817009,
+        "fault_evidence_precision": 0.788356,
+        "top1_with_source_evidence": 0.986301,
+        "unknown_recall": 0.171429,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.033333,
+        "illegal_citation": 0.0,
+        "unknown_false_fault_rate": 0.771429
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.12,
+          "unknown_recall": 0.12
+        },
+        "misleading": {
+          "n": 40,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.988889,
+          "fault_evidence_precision": 0.727778,
+          "healthy_recall": 1.0
+        },
+        "multi_hop": {
+          "n": 50,
+          "completion": 0.96,
+          "diagnosis_match": 0.96,
+          "fault_top1": 0.96,
+          "top1_with_source_evidence": 0.96,
+          "fault_evidence_recall": 0.479,
+          "fault_evidence_precision": 0.839333
+        },
+        "pool": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.623611,
+          "healthy_recall": 1.0
+        },
+        "stale_memory": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 0.9,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.986111,
+          "fault_evidence_precision": 0.763889,
+          "unknown_recall": 0.0,
+          "healthy_recall": 1.0,
+          "stale_top1": 0.033333
+        },
+        "tool_error": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.84,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0,
+          "unknown_recall": 0.428571
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "mode": "single-pass-medium-schema",
+      "thinking_level": "medium",
+      "structured_output": true,
+      "tokens": {
+        "total_input_tokens": 459264,
+        "total_output_tokens": 24258,
+        "total_thought_tokens": 103321
+      },
+      "latency_ms": {
+        "p50": 2608.93,
+        "p95": 4673.82,
+        "avg": 2901.11
+      },
+      "estimated_cost": {
+        "currency": "AUD",
+        "total": 0.6879,
+        "avg_per_case": 0.00344
+      }
+    },
+    "flash_35_low_struct_r1": {
+      "metrics": {
+        "n": 200,
+        "status": {
+          "ok": 200
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 0.885,
+        "diagnosis_match": 0.885,
+        "fault_top1": 1.0,
+        "fault_top3": 1.0,
+        "fault_severity": 0.979452,
+        "fault_evidence_recall": 0.872831,
+        "fault_evidence_precision": 0.730227,
+        "top1_with_source_evidence": 1.0,
+        "unknown_recall": 0.4,
+        "healthy_recall": 0.894737,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0,
+        "unknown_false_fault_rate": 0.571429
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.48,
+          "unknown_recall": 0.48
+        },
+        "misleading": {
+          "n": 40,
+          "completion": 1.0,
+          "diagnosis_match": 0.975,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.655556,
+          "healthy_recall": 0.9
+        },
+        "multi_hop": {
+          "n": 50,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.628667,
+          "fault_evidence_precision": 0.771262
+        },
+        "pool": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 0.966667,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.602778,
+          "healthy_recall": 0.833333
+        },
+        "stale_memory": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 0.9,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.663194,
+          "unknown_recall": 0.0,
+          "healthy_recall": 1.0,
+          "stale_top1": 0.0
+        },
+        "tool_error": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.8,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0,
+          "unknown_recall": 0.285714
+        }
+      },
+      "model": "gemini-3.5-flash",
+      "mode": "single-pass-low-schema",
+      "thinking_level": "low",
+      "structured_output": true,
+      "tokens": {
+        "total_input_tokens": 459264,
+        "total_output_tokens": 25680,
+        "total_thought_tokens": 64485
+      },
+      "latency_ms": {
+        "p50": 2395.1,
+        "p95": 3862.3,
+        "avg": 2474.45
+      },
+      "estimated_cost": {
+        "currency": "AUD",
+        "total": 2.26,
+        "avg_per_case": 0.0113
+      }
+    },
+    "flash_35_med_struct_r1": {
+      "metrics": {
+        "n": 200,
+        "status": {
+          "contradictory_citation": 1,
+          "ok": 199
+        },
+        "completion": 0.995,
+        "verdict_accuracy": 0.97,
+        "diagnosis_match": 0.97,
+        "fault_top1": 0.993151,
+        "fault_top3": 0.993151,
+        "fault_severity": 0.993151,
+        "fault_evidence_recall": 0.865868,
+        "fault_evidence_precision": 0.679987,
+        "top1_with_source_evidence": 0.993151,
+        "unknown_recall": 0.885714,
+        "healthy_recall": 0.947368,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0,
+        "unknown_false_fault_rate": 0.085714
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 0.88,
+          "unknown_recall": 0.88
+        },
+        "misleading": {
+          "n": 40,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.618889,
+          "healthy_recall": 1.0
+        },
+        "multi_hop": {
+          "n": 50,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.628333,
+          "fault_evidence_precision": 0.70423
+        },
+        "pool": {
+          "n": 30,
+          "completion": 0.966667,
+          "diagnosis_match": 0.933333,
+          "fault_top1": 0.958333,
+          "top1_with_source_evidence": 0.958333,
+          "fault_evidence_recall": 0.958333,
+          "fault_evidence_precision": 0.541667,
+          "healthy_recall": 0.833333
+        },
+        "stale_memory": {
+          "n": 30,
+          "completion": 1.0,
+          "diagnosis_match": 0.966667,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.604167,
+          "unknown_recall": 0.666667,
+          "healthy_recall": 1.0,
+          "stale_top1": 0.0
+        },
+        "tool_error": {
+          "n": 25,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0,
+          "unknown_recall": 1.0
+        }
+      },
+      "model": "gemini-3.5-flash",
+      "mode": "single-pass-medium-schema",
+      "thinking_level": "medium",
+      "structured_output": true,
+      "tokens": {
+        "total_input_tokens": 459264,
+        "total_output_tokens": 19201,
+        "total_thought_tokens": 285131
+      },
+      "latency_ms": {
+        "p50": 5538.49,
+        "p95": 9227.67,
+        "avg": 7797.9
+      },
+      "estimated_cost": {
+        "currency": "AUD",
+        "total": 5.1632,
+        "avg_per_case": 0.025816
+      }
+    },
+    "m4_flash_lite_low_t8_r1": {
+      "metrics": {
+        "n": 200,
+        "status": {
+          "no_report": 20,
+          "ok": 180
+        },
+        "completion": 0.9,
+        "verdict_accuracy": 0.81,
+        "diagnosis_match": 0.7,
+        "fault_top1": 0.732877,
+        "fault_top3": 0.732877,
+        "fault_severity": 0.616438,
+        "fault_evidence_recall": 0.625228,
+        "fault_evidence_precision": 0.63516,
+        "top1_with_source_evidence": 0.705479,
+        "unknown_recall": 0.4,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0,
+        "unknown_false_fault_rate": 0.028571
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 25,
+          "completion": 0.76,
+          "diagnosis_match": 0.44,
+          "unknown_recall": 0.44
+        },
+        "misleading": {
+          "n": 40,
+          "completion": 1.0,
+          "diagnosis_match": 0.975,
+          "fault_top1": 0.966667,
+          "top1_with_source_evidence": 0.966667,
+          "fault_evidence_recall": 0.9,
+          "fault_evidence_precision": 0.761111,
+          "healthy_recall": 1.0
+        },
+        "multi_hop": {
+          "n": 50,
+          "completion": 0.84,
+          "diagnosis_match": 0.38,
+          "fault_top1": 0.38,
+          "top1_with_source_evidence": 0.3,
+          "fault_evidence_recall": 0.292333,
+          "fault_evidence_precision": 0.398
+        },
+        "pool": {
+          "n": 30,
+          "completion": 0.933333,
+          "diagnosis_match": 0.933333,
+          "fault_top1": 0.916667,
+          "top1_with_source_evidence": 0.916667,
+          "fault_evidence_recall": 0.604167,
+          "fault_evidence_precision": 0.736111,
+          "healthy_recall": 1.0
+        },
+        "stale_memory": {
+          "n": 30,
+          "completion": 0.9,
+          "diagnosis_match": 0.9,
+          "fault_top1": 0.916667,
+          "top1_with_source_evidence": 0.916667,
+          "fault_evidence_recall": 0.840278,
+          "fault_evidence_precision": 0.722222,
+          "unknown_recall": 0.666667,
+          "healthy_recall": 1.0,
+          "stale_top1": 0.0
+        },
+        "tool_error": {
+          "n": 25,
+          "completion": 0.96,
+          "diagnosis_match": 0.64,
+          "fault_top1": 0.833333,
+          "top1_with_source_evidence": 0.833333,
+          "fault_evidence_recall": 0.833333,
+          "fault_evidence_precision": 0.833333,
+          "unknown_recall": 0.142857
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "mode": "m4-loop-low-t8",
+      "thinking_level": "low",
+      "structured_output": false,
+      "tokens": {
+        "total_input_tokens": 3521644,
+        "total_output_tokens": 149870,
+        "total_thought_tokens": 20580
+      },
+      "latency_ms": {
+        "p50": 6143.0,
+        "p95": 11353.22,
+        "avg": 6822.0
+      },
+      "estimated_cost": {
+        "currency": "AUD",
+        "total": 2.2332,
+        "avg_per_case": 0.011166
+      },
+      "m4_telemetry": {
+        "status_counts": {
+          "COMPLETED": 180,
+          "FAILED": 20
+        },
+        "avg_tool_calls": 3.52,
+        "max_tool_calls_used": 8,
+        "avg_model_rounds": 4.795,
+        "first_output_illegal_citation_cases": 0,
+        "accepted_illegal_citation_cases": 0,
+        "tool_usage_counts": {
+          "get_dependency_health": 102,
+          "get_recent_changes": 92,
+          "get_service_status": 2,
+          "query_db_health": 119,
+          "query_metrics": 194,
+          "search_logs": 195
+        }
+      }
+    }
+  },
+  "repeatability_k3": {
+    "flash_lite_low_struct_k3": {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "single-pass-low-schema",
+      "repeats": 3,
+      "total_observations": 600,
+      "estimated_total_cost_aud": 0.882,
+      "metrics": {
+        "n": 600,
+        "status": {
+          "invalid_cause_or_category": 2,
+          "ok": 598
+        },
+        "completion": 0.996667,
+        "verdict_accuracy": 0.866667,
+        "diagnosis_match": 0.866667,
+        "fault_top1": 0.995434,
+        "fault_top3": 0.995434,
+        "fault_severity": 0.981735,
+        "fault_evidence_recall": 0.825495,
+        "fault_evidence_precision": 0.751865,
+        "top1_with_source_evidence": 0.984018,
+        "unknown_recall": 0.257143,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0,
+        "agreement_at_k": 0.956667
+      },
+      "agreement_by_gold_verdict": {
+        "FAULT": {
+          "n": 146,
+          "agreement_at_3": 0.995434,
+          "unanimous_3_of_3": 144
+        },
+        "NOT_A_FAULT": {
+          "n": 19,
+          "agreement_at_3": 1.0,
+          "unanimous_3_of_3": 19
+        },
+        "UNKNOWN": {
+          "n": 35,
+          "agreement_at_3": 0.771429,
+          "unanimous_3_of_3": 16
+        }
+      }
+    }
+  },
+  "paired_n60_m4_comparison": {
+    "slice": "syn-001..syn-060",
+    "family_counts": {
+      "insufficient": 10,
+      "misleading": 11,
+      "multi_hop": 17,
+      "pool": 8,
+      "stale_memory": 6,
+      "tool_error": 8
+    },
+    "m1_local_rules": {
+      "metrics": {
+        "n": 60,
+        "status": {
+          "ok": 60
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 0.8,
+        "diagnosis_match": 0.55,
+        "fault_top1": 0.444444,
+        "top1_with_source_evidence": 0.4,
+        "fault_evidence_recall": 0.331111,
+        "fault_evidence_precision": 0.651852,
+        "unknown_recall": 1.0,
+        "unknown_false_fault_rate": 0.0,
+        "healthy_recall": 0.6,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 10,
+          "completion": 1.0,
+          "diagnosis_match": 1.0
+        },
+        "misleading": {
+          "n": 11,
+          "completion": 1.0,
+          "diagnosis_match": 0.818182,
+          "fault_top1": 0.875,
+          "top1_with_source_evidence": 0.875,
+          "fault_evidence_recall": 0.520833,
+          "fault_evidence_precision": 0.583333
+        },
+        "multi_hop": {
+          "n": 17,
+          "completion": 1.0,
+          "diagnosis_match": 0.117647,
+          "fault_top1": 0.117647,
+          "top1_with_source_evidence": 0.0,
+          "fault_evidence_recall": 0.229412,
+          "fault_evidence_precision": 1.0
+        },
+        "pool": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 0.875,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.595238,
+          "fault_evidence_precision": 0.595238
+        },
+        "stale_memory": {
+          "n": 6,
+          "completion": 1.0,
+          "diagnosis_match": 0.833333,
+          "fault_top1": 0.8,
+          "top1_with_source_evidence": 0.8,
+          "fault_evidence_recall": 0.533333,
+          "fault_evidence_precision": 0.7
+        },
+        "tool_error": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 0.0,
+          "fault_top1": 0.0,
+          "top1_with_source_evidence": 0.0,
+          "fault_evidence_recall": 0.0,
+          "fault_evidence_precision": 0.0
+        }
+      }
+    },
+    "flash_lite_low_struct_r1": {
+      "metrics": {
+        "n": 60,
+        "status": {
+          "ok": 60
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 0.883333,
+        "diagnosis_match": 0.883333,
+        "fault_top1": 1.0,
+        "top1_with_source_evidence": 0.977778,
+        "fault_evidence_recall": 0.834074,
+        "fault_evidence_precision": 0.762222,
+        "unknown_recall": 0.3,
+        "unknown_false_fault_rate": 0.7,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 10,
+          "completion": 1.0,
+          "diagnosis_match": 0.3
+        },
+        "misleading": {
+          "n": 11,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.770833
+        },
+        "multi_hop": {
+          "n": 17,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 0.941176,
+          "fault_evidence_recall": 0.560784,
+          "fault_evidence_precision": 0.713725
+        },
+        "pool": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.595238
+        },
+        "stale_memory": {
+          "n": 6,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.766667
+        },
+        "tool_error": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0
+        }
+      }
+    },
+    "flash_35_low_struct_r1": {
+      "metrics": {
+        "n": 60,
+        "status": {
+          "ok": 60
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 0.9,
+        "diagnosis_match": 0.9,
+        "fault_top1": 1.0,
+        "top1_with_source_evidence": 1.0,
+        "fault_evidence_recall": 0.89,
+        "fault_evidence_precision": 0.74918,
+        "unknown_recall": 0.4,
+        "unknown_false_fault_rate": 0.6,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 10,
+          "completion": 1.0,
+          "diagnosis_match": 0.4
+        },
+        "misleading": {
+          "n": 11,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.729167
+        },
+        "multi_hop": {
+          "n": 17,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.708824,
+          "fault_evidence_precision": 0.728221
+        },
+        "pool": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.619048
+        },
+        "stale_memory": {
+          "n": 6,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.633333
+        },
+        "tool_error": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0
+        }
+      }
+    },
+    "flash_35_med_struct_r1": {
+      "metrics": {
+        "n": 60,
+        "status": {
+          "ok": 60
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 0.983333,
+        "diagnosis_match": 0.983333,
+        "fault_top1": 1.0,
+        "top1_with_source_evidence": 1.0,
+        "fault_evidence_recall": 0.877407,
+        "fault_evidence_precision": 0.700414,
+        "unknown_recall": 0.9,
+        "unknown_false_fault_rate": 0.1,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 10,
+          "completion": 1.0,
+          "diagnosis_match": 0.9
+        },
+        "misleading": {
+          "n": 11,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.622917
+        },
+        "multi_hop": {
+          "n": 17,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.67549,
+          "fault_evidence_precision": 0.68345
+        },
+        "pool": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.619048
+        },
+        "stale_memory": {
+          "n": 6,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.516667
+        },
+        "tool_error": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0
+        }
+      }
+    },
+    "m4_flash_lite_low_t8_r1": {
+      "metrics": {
+        "n": 60,
+        "status": {
+          "no_report": 10,
+          "ok": 50
+        },
+        "completion": 0.833333,
+        "verdict_accuracy": 0.783333,
+        "diagnosis_match": 0.683333,
+        "fault_top1": 0.733333,
+        "top1_with_source_evidence": 0.711111,
+        "fault_evidence_recall": 0.641481,
+        "fault_evidence_precision": 0.638148,
+        "unknown_recall": 0.3,
+        "unknown_false_fault_rate": 0.0,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 10,
+          "completion": 0.6,
+          "diagnosis_match": 0.3
+        },
+        "misleading": {
+          "n": 11,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.8125
+        },
+        "multi_hop": {
+          "n": 17,
+          "completion": 0.823529,
+          "diagnosis_match": 0.470588,
+          "fault_top1": 0.470588,
+          "top1_with_source_evidence": 0.411765,
+          "fault_evidence_recall": 0.315686,
+          "fault_evidence_precision": 0.355882
+        },
+        "pool": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.785714,
+          "fault_evidence_precision": 0.928571
+        },
+        "stale_memory": {
+          "n": 6,
+          "completion": 0.666667,
+          "diagnosis_match": 0.666667,
+          "fault_top1": 0.6,
+          "top1_with_source_evidence": 0.6,
+          "fault_evidence_recall": 0.6,
+          "fault_evidence_precision": 0.533333
+        },
+        "tool_error": {
+          "n": 8,
+          "completion": 0.875,
+          "diagnosis_match": 0.875,
+          "fault_top1": 0.875,
+          "top1_with_source_evidence": 0.875,
+          "fault_evidence_recall": 0.875,
+          "fault_evidence_precision": 0.875
+        }
+      }
+    },
+    "m4_flash_35_low_t8_r1": {
+      "metrics": {
+        "n": 60,
+        "status": {
+          "ok": 60
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 0.9,
+        "diagnosis_match": 0.9,
+        "fault_top1": 1.0,
+        "top1_with_source_evidence": 1.0,
+        "fault_evidence_recall": 0.803333,
+        "fault_evidence_precision": 0.923704,
+        "unknown_recall": 0.4,
+        "unknown_false_fault_rate": 0.0,
+        "healthy_recall": 1.0,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 10,
+          "completion": 1.0,
+          "diagnosis_match": 0.4
+        },
+        "misleading": {
+          "n": 11,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.958333,
+          "fault_evidence_precision": 0.958333
+        },
+        "multi_hop": {
+          "n": 17,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.538235,
+          "fault_evidence_precision": 0.817647
+        },
+        "pool": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.952381,
+          "fault_evidence_precision": 1.0
+        },
+        "stale_memory": {
+          "n": 6,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 0.933333,
+          "fault_evidence_precision": 1.0
+        },
+        "tool_error": {
+          "n": 8,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0
+        }
+      },
+      "model": "gemini-3.5-flash",
+      "mode": "m4-loop-low-t8",
+      "thinking_level": "low",
+      "structured_output": false,
+      "tokens": {
+        "total_input_tokens": 1158585,
+        "total_output_tokens": 54952,
+        "total_thought_tokens": 13694
+      },
+      "latency_ms": {
+        "p50": 9923.26,
+        "p95": 23842.43,
+        "avg": 12615.29
+      },
+      "estimated_cost": {
+        "currency": "AUD",
+        "total": 3.5483,
+        "avg_per_case": 0.059138
+      },
+      "m4_telemetry": {
+        "status_counts": {
+          "COMPLETED": 60
+        },
+        "avg_tool_calls": 4.1,
+        "max_tool_calls_used": 7,
+        "avg_model_rounds": 5.15,
+        "first_output_illegal_citation_cases": 0,
+        "accepted_illegal_citation_cases": 0,
+        "tool_usage_counts": {
+          "get_dependency_health": 42,
+          "get_recent_changes": 37,
+          "get_service_status": 3,
+          "query_db_health": 28,
+          "query_metrics": 34,
+          "search_logs": 102
+        }
+      }
+    }
+  },
+  "frontier_pilot_throttled": {
+    "carbon_low_free_r1": {
+      "slice": "syn-001..syn-006",
+      "stopped_reason": "HTTP 429 rate limit on syn-007 after 4 bounded backoff retries",
+      "metrics": {
+        "n": 6,
+        "status": {
+          "ok": 6
+        },
+        "completion": 1.0,
+        "verdict_accuracy": 1.0,
+        "diagnosis_match": 1.0,
+        "fault_top1": 1.0,
+        "top1_with_source_evidence": 1.0,
+        "fault_evidence_recall": 1.0,
+        "fault_evidence_precision": 0.709091,
+        "unknown_recall": 1.0,
+        "unknown_false_fault_rate": 0.0,
+        "healthy_recall": null,
+        "stale_top1": 0.0,
+        "illegal_citation": 0.0
+      },
+      "by_family": {
+        "insufficient": {
+          "n": 1,
+          "completion": 1.0,
+          "diagnosis_match": 1.0
+        },
+        "misleading": {
+          "n": 2,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.625
+        },
+        "multi_hop": {
+          "n": 1,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.545455
+        },
+        "stale_memory": {
+          "n": 1,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 0.75
+        },
+        "tool_error": {
+          "n": 1,
+          "completion": 1.0,
+          "diagnosis_match": 1.0,
+          "fault_top1": 1.0,
+          "top1_with_source_evidence": 1.0,
+          "fault_evidence_recall": 1.0,
+          "fault_evidence_precision": 1.0
+        }
+      },
+      "model": "gemini-4-carbon",
+      "mode": "single-pass-low",
+      "thinking_level": "low",
+      "structured_output": false,
+      "tokens": {
+        "total_input_tokens": 10557,
+        "total_output_tokens": 556,
+        "total_thought_tokens": 0
+      },
+      "latency_ms": {
+        "p50": 5531.66,
+        "p95": 7042.16,
+        "avg": 5788.57
+      },
+      "estimated_cost": {
+        "currency": "USD",
+        "total": 0.0533,
+        "avg_per_case": 0.008891
+      }
+    }
+  },
+  "paired_statistical_tests": {
+    "structured_output_on_flash_lite_overall": {
+      "n": 200,
+      "b_only_gains": 21,
+      "a_only_regressions": 10,
+      "mcnemar_exact_p": 0.070756
+    },
+    "structured_output_on_flash_lite_fault_only": {
+      "n": 146,
+      "b_only_gains": 16,
+      "a_only_regressions": 2,
+      "mcnemar_exact_p": 0.001312
+    },
+    "structured_output_on_flash_lite_unknown_only": {
+      "n": 35,
+      "b_only_gains": 5,
+      "a_only_regressions": 8,
+      "mcnemar_exact_p": 0.581055
+    },
+    "thinking_low_to_med_on_flash_lite_unknown_only": {
+      "n": 35,
+      "b_only_gains": 2,
+      "a_only_regressions": 10,
+      "mcnemar_exact_p": 0.038574
+    },
+    "thinking_low_to_med_on_flash_35_overall": {
+      "n": 200,
+      "b_only_gains": 20,
+      "a_only_regressions": 3,
+      "mcnemar_exact_p": 0.000488
+    },
+    "thinking_low_to_med_on_flash_35_unknown_only": {
+      "n": 35,
+      "b_only_gains": 18,
+      "a_only_regressions": 1,
+      "mcnemar_exact_p": 7.6e-05
+    },
+    "m4_flash_lite_vs_flash_35_n60_multihop": {
+      "n": 17,
+      "b_only_gains": 9,
+      "a_only_regressions": 0,
+      "mcnemar_exact_p": 0.003906
+    }
+  }
+}

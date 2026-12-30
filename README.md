@@ -68,7 +68,7 @@ flowchart TB
 
     subgraph Adapters["Adapters & Storage"]
         Sim["Scenario Simulator (YAML Topologies, Metrics, Logs, Changes)"]
-        LLMProv["OpenAI / DeepSeek Adapter + Fake & Cassette Replay"]
+        LLMProv["OpenAI / DeepSeek & Vertex AI Gemini Adapters + Fake & Cassette Replay"]
         PG["PostgreSQL 16 / SQLite (Incidents, RunEvents, Memory, Checkpoints, Approvals)"]
     end
 
@@ -116,6 +116,10 @@ pip install -e ".[dev]"
 | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible endpoint base URL (e.g. `https://api.deepseek.com` for DeepSeek). |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model name for live runs (e.g. `deepseek-flash`). |
 | `DEEPSEEK_THINKING` | *(unset)* | Set to `disabled` when using DeepSeek with `temperature=0` so deterministic temperature is respected. |
+| `VERTEX_PROJECT` / `GOOGLE_CLOUD_PROJECT` | *(unset)* | Google Cloud project for `--provider gemini-vertex` (uses official ADC, no API keys; install `pip install -e ".[vertex]"`). |
+| `VERTEX_LOCATION` | `global` | Vertex AI endpoint location for `GeminiVertexAdapter`. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | First-party Gemini model ID for `GeminiVertexAdapter` (e.g., `gemini-3.5-flash-lite`, `gemini-3.5-flash`). |
+| `GEMINI_THINKING_LEVEL` | `low` | Thinking depth (`minimal`, `low`, `medium`, `high`, `xhigh`) for `GeminiVertexAdapter`. |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | Optional OTLP HTTP/protobuf collector URL for OpenTelemetry trace export (`OTEL_SDK_DISABLED=true` disables tracing). |
 
 ### 3. Run the API Server
@@ -207,6 +211,9 @@ python -m app.eval run-m4 --provider fake
 python -m app.eval run-m6-ablation --provider fake
 python -m app.eval run-m7 --provider fake
 python -m app.eval compare evals/baselines/m4-agent.json evals/baselines/m7-langgraph.json
+
+# Run live M4 investigation on Vertex AI Gemini via official ADC (requires `pip install -e ".[vertex]"`)
+VERTEX_PROJECT="$GOOGLE_CLOUD_PROJECT" GEMINI_MODEL="gemini-3.5-flash" python -m app.eval run-m4 --provider gemini-vertex
 
 # Run repeated live-model nightly evaluation (with optional M6 3-way memory ablation)
 python -m app.eval.nightly --provider openai --repeats 3 \
